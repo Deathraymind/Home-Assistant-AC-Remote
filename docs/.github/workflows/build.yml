@@ -8,7 +8,7 @@ on:
         description: Version, such as 1.0.0
         required: true
 permissions:
-  contents: write   # commit firmware/ to main
+  contents: write   # commit docs/firmware/ to main
   pages: write      # ask Pages to republish
 concurrency: build
 jobs:
@@ -29,7 +29,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A firmware
+          git add -A docs/firmware
           git diff --cached --quiet && exit 0
           git commit -m "Firmware $VERSION"
           git pull --rebase origin main

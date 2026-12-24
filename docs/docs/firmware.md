@@ -7,11 +7,11 @@ flasher detects the chip and installs the right one.
 
 1. Push this to a public GitHub repo named `esphome-ac-remote`, on `main`. If you
    use another name, change `repo` and `pages_url` in `common/core.yaml`.
-2. Settings > Pages > Source: **Deploy from a branch**, then `main` and `/ (root)`.
+2. Settings > Pages > Source: **Deploy from a branch**, then `main` and `/docs`.
 3. Actions > **Build firmware** > Run workflow, and enter a version such as `1.0.0`.
    Pushing a tag such as `v1.0.0` does the same thing.
 
-The workflow compiles `main`, commits the result to `firmware/`, and republishes the
+The workflow compiles `main`, commits the result to `docs/firmware/`, and republishes the
 page. Run `git pull` afterwards. Each new version shows up as a firmware update in
 Home Assistant.
 
@@ -45,7 +45,7 @@ The C3 SuperMini breadboard version uses GPIO5, not the XIAO C3's GPIO7.
 
 Copy `ac/eolia.yaml`, change the climate platform, and add `<ac>-<board>.yaml`
 files. The build makes a separate manifest for each AC. Add an install button for
-it in `index.html`.
+it in `docs/index.html`.
 
 ## Build locally
 

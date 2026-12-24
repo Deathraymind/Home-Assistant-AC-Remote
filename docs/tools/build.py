@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Compile every <ac>-<board>.yaml and write the web flasher's files to firmware/.
+"""Compile every <ac>-<board>.yaml and write the web flasher's files to docs/firmware/.
 
   tools/build.py                 all targets
   tools/build.py eolia-c6        just one (the manifest then lists only that one)
@@ -8,7 +8,7 @@
 import hashlib, json, os, pathlib, shutil, subprocess, sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-DIST = ROOT / "firmware"
+DIST = ROOT / "docs/firmware"
 CHIPS = {"c3": "ESP32-C3", "c5": "ESP32-C5", "c6": "ESP32-C6", "s3": "ESP32-S3"}
 VERSION = os.environ.get("VERSION", "dev").removeprefix("v")
 
