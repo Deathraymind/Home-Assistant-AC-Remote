@@ -1,0 +1,50 @@
+{
+  "name": "AC Remote",
+  "version": "1.0.0",
+  "home_assistant_domain": "esphome",
+  "new_install_prompt_erase": true,
+  "builds": [
+    {
+      "chipFamily": "ESP32-C3",
+      "parts": [
+        {
+          "path": "eolia-c3.factory.bin",
+          "offset": 0
+        }
+      ],
+      "ota": {
+        "path": "eolia-c3.ota.bin",
+        "md5": "3b2f57f6a05e3c77fdd423e346570262",
+        "summary": "AC Remote 1.0.0"
+      }
+    },
+    {
+      "chipFamily": "ESP32-C6",
+      "parts": [
+        {
+          "path": "eolia-c6.factory.bin",
+          "offset": 0
+        }
+      ],
+      "ota": {
+        "path": "eolia-c6.ota.bin",
+        "md5": "d2143da11496deb6eb972585edd717c5",
+        "summary": "AC Remote 1.0.0"
+      }
+    },
+    {
+      "chipFamily": "ESP32-S3",
+      "parts": [
+        {
+          "path": "eolia-s3.factory.bin",
+          "offset": 0
+        }
+      ],
+      "ota": {
+        "path": "eolia-s3.ota.bin",
+        "md5": "da21b2a66464dafd43b618ed235f4283",
+        "summary": "AC Remote 1.0.0"
+      }
+    }
+  ]
+}
