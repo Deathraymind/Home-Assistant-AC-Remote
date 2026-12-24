@@ -5,7 +5,7 @@ Assistant. It runs ESPHome on a Seeed XIAO ESP32 board.
 
 **[Install the firmware from your browser](https://deathraymind.github.io/esphome-ac-remote)**
 
-![The finished remote](docs/images/finished.jpg)
+![The finished remote](images/finished.jpg)
 
 <!-- TODO: one or two sentences on why you built it. -->
 
@@ -14,12 +14,12 @@ Assistant. It runs ESPHome on a Seeed XIAO ESP32 board.
 | Qty | Part | Notes |
 | --- | --- | --- |
 | 1 | Seeed XIAO ESP32-C6 | C3 and S3 builds exist but are untested on this PCB |
-| 1 | Custom PCB | [`hardware/pcb`](hardware/pcb) |
+| 1 | Custom PCB | [the main folder of the repo](https://github.com/deathraymind/esphome-ac-remote) |
 | 1 | 940 nm IR LED, 5 mm | |
 | 1 | 2N3904 NPN transistor | Drives the LED |
 | 1 | 1 kΩ resistor | Transistor base |
 | 1 | 47 Ω resistor | IR LED |
-| 1 | Printed enclosure | [`hardware/enclosure`](hardware/enclosure) |
+| 1 | Printed enclosure | [the main folder of the repo](https://github.com/deathraymind/esphome-ac-remote) |
 | 1 | USB-C data cable | Charge-only cables won't flash |
 
 <!-- TODO: add screws, headers and anything else you used. -->
@@ -28,9 +28,9 @@ Assistant. It runs ESPHome on a Seeed XIAO ESP32 board.
 
 | Front | Back |
 | --- | --- |
-| ![PCB front](docs/images/pcb-front.jpg) | ![PCB back](docs/images/pcb-back.jpg) |
+| ![PCB front](images/pcb-front.jpg) | ![PCB back](images/pcb-back.jpg) |
 
-Designed in KiCad. The files are in [`hardware/pcb`](hardware/pcb).
+Designed in KiCad. The files are in [the main folder of the repo](https://github.com/deathraymind/esphome-ac-remote).
 
 The XIAO's D5 pad switches the 2N3904 through the 1 kΩ resistor. The transistor
 switches the IR LED, which runs from 5 V through the 47 Ω resistor.
@@ -39,9 +39,9 @@ switches the IR LED, which runs from 5 V through the 47 Ω resistor.
 
 ## Enclosure
 
-![Enclosure in FreeCAD](docs/images/enclosure.jpg)
+![Enclosure in FreeCAD](images/enclosure.jpg)
 
-Designed in FreeCAD. The files are in [`hardware/enclosure`](hardware/enclosure).
+Designed in FreeCAD. The files are in [the main folder of the repo](https://github.com/deathraymind/esphome-ac-remote).
 
 | Setting | Value |
 | --- | --- |
@@ -54,7 +54,7 @@ Designed in FreeCAD. The files are in [`hardware/enclosure`](hardware/enclosure)
 
 ### 1. Solder the board
 
-![Soldering the board](docs/images/build-1-solder.jpg)
+![Soldering the board](images/build-1-solder.jpg)
 
 1. Solder the two resistors.
 2. Solder the 2N3904, matching its flat side to the outline on the board.
@@ -65,7 +65,7 @@ Designed in FreeCAD. The files are in [`hardware/enclosure`](hardware/enclosure)
 
 ### 2. Flash and test it
 
-![Flashing and testing](docs/images/build-2-flash.jpg)
+![Flashing and testing](images/build-2-flash.jpg)
 
 1. Plug the board into a computer with a USB data cable.
 2. Open the [setup page](https://deathraymind.github.io/esphome-ac-remote) in
@@ -77,7 +77,7 @@ Designed in FreeCAD. The files are in [`hardware/enclosure`](hardware/enclosure)
 
 ### 3. Close the case
 
-![Fitting the case](docs/images/build-3-case.jpg)
+![Fitting the case](images/build-3-case.jpg)
 
 <!-- TODO: how the board sits in the case and how the case closes. -->
 
@@ -106,7 +106,7 @@ configuration, install ESPHome Device Builder:
   seconds each time. This erases its Wi-Fi details and encryption key.
 
 Publishing, encryption details, and adding boards or ACs are covered in
-[docs/firmware.md](docs/firmware.md).
+[firmware-notes.md](firmware-notes.md).
 
 ## Credits
 

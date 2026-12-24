@@ -64,7 +64,7 @@ factory_reset:
   max_delay: 10s
 
 dashboard_import:
-  package_import_url: github://${repo}/${ac}-${board}.yaml@main
+  package_import_url: github://${repo}/docs/${ac}-${board}.yaml@main
 
 remote_transmitter:
   id: ir_tx

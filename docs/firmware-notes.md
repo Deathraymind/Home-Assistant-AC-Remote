@@ -5,7 +5,8 @@ flasher detects the chip and installs the right one.
 
 ## Publish the flasher
 
-1. Push this to a public GitHub repo named `esphome-ac-remote`, on `main`. If you
+1. This folder is `docs/` in the repo. Move `build.yml` to `.github/workflows/` at the
+   top of the repo, the only place GitHub looks for it. Push to a public GitHub repo named `esphome-ac-remote`, on `main`. If you
    use another name, change `repo` and `pages_url` in `common/core.yaml`.
 2. Settings > Pages > Source: **Deploy from a branch**, then `main` and `/docs`.
 3. Actions > **Build firmware** > Run workflow, and enter a version such as `1.0.0`.
@@ -45,9 +46,9 @@ The C3 SuperMini breadboard version uses GPIO5, not the XIAO C3's GPIO7.
 
 Copy `ac/eolia.yaml`, change the climate platform, and add `<ac>-<board>.yaml`
 files. The build makes a separate manifest for each AC. Add an install button for
-it in `docs/index.html`.
+it in `index.html`.
 
 ## Build locally
 
-`tools/build.py eolia-c6`, or `esphome run eolia-c6.yaml` to flash over USB.
+From this folder: `tools/build.py eolia-c6`, or `esphome run eolia-c6.yaml` to flash over USB.
 

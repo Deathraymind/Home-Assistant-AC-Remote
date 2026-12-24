@@ -8,7 +8,7 @@ on:
         description: Version, such as 1.0.0
         required: true
 permissions:
-  contents: write   # commit docs/firmware/ to main
+  contents: write   # commit docs/firmware/ to main (this file must be in .github/workflows at the repo root)
   pages: write      # ask Pages to republish
 concurrency: build
 jobs:
@@ -24,7 +24,7 @@ jobs:
         with:
           python-version: "3.13"
       - run: pip install esphome==2026.12.2
-      - run: python tools/build.py
+      - run: python docs/tools/build.py
       - name: Commit firmware to main
         run: |
           git config user.name "github-actions[bot]"
