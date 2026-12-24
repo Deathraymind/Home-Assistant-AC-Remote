@@ -1,0 +1,15 @@
+# Panasonic Eolia. For another AC, copy this file and change the platform.
+climate:
+  - platform: heatpumpir
+    id: ac_climate
+    name: None
+    protocol: panasonic_dke
+    horizontal_default: auto
+    vertical_default: auto
+    min_temperature: 16
+    max_temperature: 30
+    transmitter_id: ir_tx
+    visual:
+      min_temperature: 16 °C
+      max_temperature: 30 °C
+      temperature_step: 1.0 °C

@@ -1,0 +1,55 @@
+#!/usr/bin/env python3
+"""Compile every <ac>-<board>.yaml and build the web flasher into dist/.
+
+  tools/build.py                 all targets
+  tools/build.py eolia-c6        just one
+  VERSION=1.0.0 tools/build.py   stamp a version
+"""
+import hashlib, json, os, pathlib, shutil, subprocess, sys
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+DIST = ROOT / "dist"
+CHIPS = {"c3": "ESP32-C3", "c5": "ESP32-C5", "c6": "ESP32-C6", "s3": "ESP32-S3"}
+VERSION = os.environ.get("VERSION", "dev").removeprefix("v")
+
+targets = sys.argv[1:] or sorted(
+    p.stem for p in ROOT.glob("*-*.yaml") if p.stem.rsplit("-", 1)[1] in CHIPS
+)
+shutil.rmtree(DIST, ignore_errors=True)
+DIST.mkdir()
+
+manifests = {}
+for target in targets:
+    ac, board = target.rsplit("-", 1)
+    subprocess.run(
+        ["esphome", "-s", "version", VERSION, "compile", f"{target}.yaml"],
+        cwd=ROOT, check=True,
+    )
+    out = DIST / ac
+    out.mkdir(exist_ok=True)
+    found = {}
+    for kind in ("factory", "ota"):
+        src = max((ROOT / ".esphome/build" / target).rglob(f"firmware.{kind}.bin"),
+                  key=lambda p: p.stat().st_mtime)
+        found[kind] = f"{target}.{kind}.bin"
+        shutil.copy(src, out / found[kind])
+    manifests.setdefault(ac, []).append({
+        "chipFamily": CHIPS[board],
+        "parts": [{"path": found["factory"], "offset": 0}],
+        "ota": {
+            "path": found["ota"],
+            "md5": hashlib.md5((out / found["ota"]).read_bytes()).hexdigest(),
+            "summary": f"AC Remote {VERSION}",
+        },
+    })
+
+for ac, builds in manifests.items():
+    (DIST / ac / "manifest.json").write_text(json.dumps({
+        "name": "AC Remote",
+        "version": VERSION,
+        "home_assistant_domain": "esphome",
+        "new_install_prompt_erase": True,
+        "builds": builds,
+    }, indent=2))
+shutil.copy(ROOT / "web/index.html", DIST / "index.html")
+print("Flasher ready in", DIST)

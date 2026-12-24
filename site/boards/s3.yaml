@@ -1,0 +1,10 @@
+# Seeed XIAO ESP32-S3. Pad D5 on this board is GPIO6.
+substitutions:
+  board: s3
+  ir_pin: GPIO6
+
+esp32:
+  board: seeed_xiao_esp32s3
+  variant: esp32s3
+  framework:
+    type: esp-idf

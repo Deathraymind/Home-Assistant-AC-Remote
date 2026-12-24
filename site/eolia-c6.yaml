@@ -1,0 +1,7 @@
+substitutions:
+  ac: eolia
+
+packages:
+  board: !include boards/c6.yaml
+  core: !include common/core.yaml
+  ac: !include ac/eolia.yaml

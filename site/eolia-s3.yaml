@@ -1,0 +1,7 @@
+substitutions:
+  ac: eolia
+
+packages:
+  board: !include boards/s3.yaml
+  core: !include common/core.yaml
+  ac: !include ac/eolia.yaml

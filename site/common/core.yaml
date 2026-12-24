@@ -1,0 +1,98 @@
+# Shared by every board. No Wi-Fi password and no API key in here: the same
+# binary goes on every unit, and each unit gets its own key at first connect.
+substitutions:
+  name: ac-remote
+  friendly_name: AC Remote
+  version: dev          # tools/build.py overrides this
+  repo: deathraymind/esphome-ac-remote
+  pages_url: https://deathraymind.github.io/esphome-ac-remote
+
+esphome:
+  name: ${name}
+  friendly_name: ${friendly_name}
+  name_add_mac_suffix: true     # ac-remote-a1b2c3, so units never collide
+  min_version: 2026.11.0
+  build_path: build/${ac}-${board}   # keeps each chip's build separate
+  project:
+    name: deathraymind.ac-remote
+    version: ${version}
+
+logger:
+  id: logger_main
+
+api:
+  id: api_main
+  # No key on purpose. Home Assistant generates one per device on first
+  # connect and the device saves it to flash.
+  encryption: {}
+
+# An unclaimed unit stops accepting setup after this. Replug it to reopen.
+provisioning:
+  id: provisioning_main
+  timeout: 30min
+
+ota:
+  - platform: esphome
+    id: ota_esphome
+  - platform: http_request
+    id: ota_http
+
+http_request:
+  id: http_main
+
+update:
+  - platform: http_request
+    id: update_firmware
+    name: Firmware
+    source: ${pages_url}/${ac}/manifest.json
+    update_interval: 6h
+
+wifi:
+  id: wifi_main
+  ap: {}                        # setup hotspot, for when USB is not handy
+
+captive_portal:
+  id: portal_main
+
+improv_serial:                  # lets the web flasher send Wi-Fi over USB
+  id: improv_main
+
+# Five quick power cycles wipes Wi-Fi and the API key. No button needed.
+factory_reset:
+  id: factory_reset_main
+  resets_required: 5
+  max_delay: 10s
+
+dashboard_import:
+  package_import_url: github://${repo}/${ac}-${board}.yaml@main
+
+remote_transmitter:
+  id: ir_tx
+  pin: ${ir_pin}                # comes from boards/*.yaml
+  carrier_duty_percent: 50%
+  non_blocking: true
+
+button:
+  - platform: restart
+    id: button_restart
+    name: Restart
+    entity_category: diagnostic
+  # Hardware check: 1 s of 38 kHz bursts. Point a phone camera at the LED.
+  - platform: template
+    id: button_ir_test
+    name: IR LED test
+    entity_category: diagnostic
+    on_press:
+      - remote_transmitter.transmit_raw:
+          transmitter_id: ir_tx
+          carrier_frequency: 38kHz
+          code: [9000, -1000]
+          repeat:
+            times: 100
+            wait_time: 0ms
+
+sensor:
+  - platform: wifi_signal
+    id: sensor_rssi
+    name: Wi-Fi signal
+    update_interval: 60s

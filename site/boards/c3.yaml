@@ -1,0 +1,11 @@
+# Seeed XIAO ESP32-C3. Pad D5 on this board is GPIO7.
+# (A C3 SuperMini wired to GPIO5 is a different board: set ir_pin to GPIO5.)
+substitutions:
+  board: c3
+  ir_pin: GPIO7
+
+esp32:
+  board: seeed_xiao_esp32c3
+  variant: esp32c3
+  framework:
+    type: esp-idf
