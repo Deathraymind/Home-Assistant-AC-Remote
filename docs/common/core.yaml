@@ -4,8 +4,8 @@ substitutions:
   name: ac-remote
   friendly_name: AC Remote
   version: dev          # tools/build.py overrides this
-  repo: deathraymind/esphome-ac-remote
-  pages_url: https://deathraymind.github.io/esphome-ac-remote
+  repo: deathraymind/Home-Assistant-AC-Remote
+  pages_url: https://deathraymind.github.io/Home-Assistant-AC-Remote
 
 esphome:
   name: ${name}
@@ -19,6 +19,7 @@ esphome:
 
 logger:
   id: logger_main
+  hardware_uart: USB_SERIAL_JTAG
 
 api:
   id: api_main

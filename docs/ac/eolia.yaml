@@ -2,7 +2,7 @@
 climate:
   - platform: heatpumpir
     id: ac_climate
-    name: None
+    name: Eolia
     protocol: panasonic_dke
     horizontal_default: auto
     vertical_default: auto

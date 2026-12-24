@@ -1,10 +1,10 @@
-# Seeed XIAO ESP32-C6. Pad D5 on this board is GPIO23.
+# ESP32-C6. Pin and board type from the original working ac-remote-new config.
 substitutions:
   board: c6
   ir_pin: GPIO23
 
 esp32:
-  board: seeed_xiao_esp32c6
+  board: esp32-c6-devkitc-1
   variant: esp32c6
   framework:
     type: esp-idf

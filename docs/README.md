@@ -1,9 +1,9 @@
 # AC Remote
 
 An infrared remote for Panasonic Eolia air conditioners, controlled from Home
-Assistant. It runs ESPHome on a Seeed XIAO ESP32 board.
+Assistant. It runs ESPHome on a small ESP32 board.
 
-**[Install the firmware from your browser](https://deathraymind.github.io/esphome-ac-remote)**
+**[Install the firmware from your browser](https://deathraymind.github.io/Home-Assistant-AC-Remote)**
 
 ![The finished remote](images/finished.jpg)
 
@@ -13,13 +13,13 @@ Assistant. It runs ESPHome on a Seeed XIAO ESP32 board.
 
 | Qty | Part | Notes |
 | --- | --- | --- |
-| 1 | Seeed XIAO ESP32-C6 | C3 and S3 builds exist but are untested on this PCB |
-| 1 | Custom PCB | [the main folder of the repo](https://github.com/deathraymind/esphome-ac-remote) |
+| 1 | Seeed XIAO ESP32-C6 or ESP32-C3 SuperMini | A XIAO ESP32-S3 build exists but is untested |
+| 1 | Custom PCB | [`ki-cad-files`](https://github.com/deathraymind/Home-Assistant-AC-Remote/tree/main/ki-cad-files) |
 | 1 | 940 nm IR LED, 5 mm | |
 | 1 | 2N3904 NPN transistor | Drives the LED |
 | 1 | 1 kΩ resistor | Transistor base |
 | 1 | 47 Ω resistor | IR LED |
-| 1 | Printed enclosure | [the main folder of the repo](https://github.com/deathraymind/esphome-ac-remote) |
+| 1 | Printed enclosure | [`3D-print-files`](https://github.com/deathraymind/Home-Assistant-AC-Remote/tree/main/3D-print-files) |
 | 1 | USB-C data cable | Charge-only cables won't flash |
 
 <!-- TODO: add screws, headers and anything else you used. -->
@@ -30,9 +30,9 @@ Assistant. It runs ESPHome on a Seeed XIAO ESP32 board.
 | --- | --- |
 | ![PCB front](images/pcb-front.jpg) | ![PCB back](images/pcb-back.jpg) |
 
-Designed in KiCad. The files are in [the main folder of the repo](https://github.com/deathraymind/esphome-ac-remote).
+Designed in KiCad. The files are in [`ki-cad-files`](https://github.com/deathraymind/Home-Assistant-AC-Remote/tree/main/ki-cad-files).
 
-The XIAO's D5 pad switches the 2N3904 through the 1 kΩ resistor. The transistor
+The IR pin (GPIO23 on the C6, GPIO5 on the C3) switches the 2N3904 through the 1 kΩ resistor. The transistor
 switches the IR LED, which runs from 5 V through the 47 Ω resistor.
 
 <!-- TODO: board size, thickness, and where you ordered it. -->
@@ -41,7 +41,7 @@ switches the IR LED, which runs from 5 V through the 47 Ω resistor.
 
 ![Enclosure in FreeCAD](images/enclosure.jpg)
 
-Designed in FreeCAD. The files are in [the main folder of the repo](https://github.com/deathraymind/esphome-ac-remote).
+Designed in FreeCAD. The files are in [`freecad-files`](https://github.com/deathraymind/Home-Assistant-AC-Remote/tree/main/freecad-files), and the printable parts in [`3D-print-files`](https://github.com/deathraymind/Home-Assistant-AC-Remote/tree/main/3D-print-files).
 
 | Setting | Value |
 | --- | --- |
@@ -59,7 +59,7 @@ Designed in FreeCAD. The files are in [the main folder of the repo](https://gith
 1. Solder the two resistors.
 2. Solder the 2N3904, matching its flat side to the outline on the board.
 3. Solder the IR LED. The long leg is positive.
-4. Solder the XIAO, with its USB port facing the edge of the board.
+4. Solder the ESP32 board, with its USB port facing the edge of the board.
 
 <!-- TODO: check these steps against your PCB, especially part directions. -->
 
@@ -68,7 +68,7 @@ Designed in FreeCAD. The files are in [the main folder of the repo](https://gith
 ![Flashing and testing](images/build-2-flash.jpg)
 
 1. Plug the board into a computer with a USB data cable.
-2. Open the [setup page](https://deathraymind.github.io/esphome-ac-remote) in
+2. Open the [setup page](https://deathraymind.github.io/Home-Assistant-AC-Remote) in
    Chrome or Edge and click **Install firmware**.
 3. Enter your Wi-Fi details when asked.
 4. Add it to Home Assistant (next section), then press **IR LED test** on the

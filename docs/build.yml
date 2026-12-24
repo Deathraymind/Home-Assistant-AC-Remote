@@ -19,7 +19,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: main
+          ref: ${{ github.event.repository.default_branch }}
       - uses: actions/setup-python@v5
         with:
           python-version: "3.13"
@@ -32,8 +32,8 @@ jobs:
           git add -A docs/firmware
           git diff --cached --quiet && exit 0
           git commit -m "Firmware $VERSION"
-          git pull --rebase origin main
-          git push origin main
+          git pull --rebase
+          git push
       # Commits made by a workflow don't republish Pages by themselves.
       - name: Republish the page
         run: gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"

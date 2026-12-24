@@ -76,8 +76,13 @@
   <li><a href="https://github.com/espressif/esp-idf">ESP-IDF</a> by Espressif: the chip software underneath</li>
 </ul>
 <footer>
-  UI designed by Claude. <a href="https://github.com/deathraymind/esphome-ac-remote">Source code</a>
+  UI designed by Claude. <a id="src" href="https://github.com/deathraymind">Source code</a>
 </footer>
 <h2 aria-hidden="true"><span class="cur"></span></h2>
+<script>
+  // Link to whichever repo this page is served from.
+  if (location.hostname.endsWith(".github.io"))
+    document.getElementById("src").href = "https://github.com/" + location.hostname.split(".")[0] + "/" + location.pathname.split("/")[1];
+</script>
 </body>
 </html>

@@ -11,6 +11,11 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 DIST = ROOT / "firmware"
 CHIPS = {"c3": "ESP32-C3", "c5": "ESP32-C5", "c6": "ESP32-C6", "s3": "ESP32-S3"}
 VERSION = os.environ.get("VERSION", "dev").removeprefix("v")
+SUBS = ["-s", "version", VERSION]
+# On GitHub, take the addresses from the repo itself, whatever it is called.
+if repo := os.environ.get("GITHUB_REPOSITORY"):
+    owner, name = repo.split("/")
+    SUBS += ["-s", "repo", repo, "-s", "pages_url", f"https://{owner.lower()}.github.io/{name}"]
 
 targets = sys.argv[1:] or sorted(
     p.stem for p in ROOT.glob("*-*.yaml") if p.stem.rsplit("-", 1)[1] in CHIPS
@@ -22,7 +27,7 @@ manifests = {}
 for target in targets:
     ac, board = target.rsplit("-", 1)
     subprocess.run(
-        ["esphome", "-s", "version", VERSION, "compile", f"{target}.yaml"],
+        ["esphome", *SUBS, "compile", f"{target}.yaml"],
         cwd=ROOT, check=True,
     )
     out = DIST / ac
