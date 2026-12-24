@@ -44,7 +44,7 @@ update:
   - platform: http_request
     id: update_firmware
     name: Firmware
-    source: ${pages_url}/${ac}/manifest.json
+    source: ${pages_url}/firmware/${ac}/manifest.json
     update_interval: 6h
 
 wifi:

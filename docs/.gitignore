@@ -1,3 +1,2 @@
 .esphome/
-dist/
 secrets.yaml

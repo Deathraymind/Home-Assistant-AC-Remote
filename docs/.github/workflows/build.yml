@@ -1,30 +1,41 @@
-name: Build and publish flasher
+name: Build firmware
 on:
   push:
     tags: ["v*"]
   workflow_dispatch:
+    inputs:
+      version:
+        description: Version, such as 1.0.0
+        required: true
 permissions:
-  contents: read
-  pages: write
-  id-token: write
-concurrency: pages
+  contents: write   # commit firmware/ to main
+  pages: write      # ask Pages to republish
+concurrency: build
 jobs:
   build:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
+    env:
+      VERSION: ${{ inputs.version || github.ref_name }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
       - uses: actions/setup-python@v5
         with:
           python-version: "3.13"
       - run: pip install esphome==2026.12.2
-      - run: tools/build.py
+      - run: python tools/build.py
+      - name: Commit firmware to main
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A firmware
+          git diff --cached --quiet && exit 0
+          git commit -m "Firmware $VERSION"
+          git pull --rebase origin main
+          git push origin main
+      # Commits made by a workflow don't republish Pages by themselves.
+      - name: Republish the page
+        run: gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
         env:
-          VERSION: ${{ github.ref_type == 'tag' && github.ref_name || 'dev' }}
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: dist
-      - id: deploy
-        uses: actions/deploy-pages@v4
+          GH_TOKEN: ${{ github.token }}

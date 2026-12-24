@@ -1,52 +1,112 @@
-# ESPHome AC Remote
+# AC Remote
 
-One firmware per AC protocol, built for XIAO ESP32-C3, C6 and S3. The web
-flasher detects the chip and installs the right one.
+An infrared remote for Panasonic Eolia air conditioners, controlled from Home
+Assistant. It runs ESPHome on a Seeed XIAO ESP32 board.
 
-## Publish the flasher
+**[Install the firmware from your browser](https://deathraymind.github.io/esphome-ac-remote)**
 
-1. Push this to a public GitHub repo named `esphome-ac-remote`. If you use another
-   name, change `repo` and `pages_url` in `common/core.yaml`.
-2. Settings > Pages > Source: **GitHub Actions**.
-3. Settings > Environments > `github-pages`: allow tags matching `v*` to deploy.
-   GitHub normally limits this to the main branch.
-4. `git tag v1.0.0 && git push --tags`
+![The finished remote](docs/images/finished.jpg)
 
-The flasher appears at `https://deathraymind.github.io/esphome-ac-remote`.
-Each later tag also shows up as a firmware update in Home Assistant.
+<!-- TODO: one or two sentences on why you built it. -->
 
-## Encryption key
+## Parts
 
-- There is no key in the binary. Home Assistant (2025.9 or later) generates one
-  per device on first connect, and the device saves it to flash.
-- Use Home Assistant 2026.11 or later if you can. It sends the key over an
-  encrypted session; older versions send it once in plaintext on the LAN.
-- Until it is claimed, any client on the same LAN could claim the device first.
-  Setup closes after 30 minutes; replugging reopens it.
-- Five quick power cycles erase the key and the Wi-Fi details.
-- Keyless units still accept unauthenticated local OTA. ESPHome only allows
-  mandatory OTA encryption when the key is in the YAML. Adopting the device in
-  Device Builder lets the owner add that.
+| Qty | Part | Notes |
+| --- | --- | --- |
+| 1 | Seeed XIAO ESP32-C6 | C3 and S3 builds exist but are untested on this PCB |
+| 1 | Custom PCB | [`hardware/pcb`](hardware/pcb) |
+| 1 | 940 nm IR LED, 5 mm | |
+| 1 | 2N3904 NPN transistor | Drives the LED |
+| 1 | 1 kΩ resistor | Transistor base |
+| 1 | 47 Ω resistor | IR LED |
+| 1 | Printed enclosure | [`hardware/enclosure`](hardware/enclosure) |
+| 1 | USB-C data cable | Charge-only cables won't flash |
 
-## Add a board
+<!-- TODO: add screws, headers and anything else you used. -->
 
-Copy a file in `boards/`, set `ir_pin`, and add a matching `eolia-<board>.yaml`.
-Pad D5 on the XIAO boards: C3 = GPIO7, C6 = GPIO23, S3 = GPIO6.
+## PCB
 
-The web flasher can only tell chips apart, not boards. A XIAO C6 and a SuperMini
-C6 look identical to it, so different pins need a separate flasher page.
+| Front | Back |
+| --- | --- |
+| ![PCB front](docs/images/pcb-front.jpg) | ![PCB back](docs/images/pcb-back.jpg) |
 
-The C3 SuperMini breadboard version uses GPIO5, not the XIAO C3's GPIO7.
+Designed in KiCad. The files are in [`hardware/pcb`](hardware/pcb).
 
-## Add an AC
+The XIAO's D5 pad switches the 2N3904 through the 1 kΩ resistor. The transistor
+switches the IR LED, which runs from 5 V through the 47 Ω resistor.
 
-Copy `ac/eolia.yaml`, change the climate platform, and add `<ac>-<board>.yaml`
-files. The build makes a separate manifest for each AC. Add an install button for
-it in `web/index.html`.
+<!-- TODO: board size, thickness, and where you ordered it. -->
 
-## Build locally
+## Enclosure
 
-`tools/build.py eolia-c6`, or `esphome run eolia-c6.yaml` to flash over USB.
+![Enclosure in FreeCAD](docs/images/enclosure.jpg)
+
+Designed in FreeCAD. The files are in [`hardware/enclosure`](hardware/enclosure).
+
+| Setting | Value |
+| --- | --- |
+| Material | TODO |
+| Layer height | TODO |
+| Infill | TODO |
+| Supports | TODO |
+
+## Build it
+
+### 1. Solder the board
+
+![Soldering the board](docs/images/build-1-solder.jpg)
+
+1. Solder the two resistors.
+2. Solder the 2N3904, matching its flat side to the outline on the board.
+3. Solder the IR LED. The long leg is positive.
+4. Solder the XIAO, with its USB port facing the edge of the board.
+
+<!-- TODO: check these steps against your PCB, especially part directions. -->
+
+### 2. Flash and test it
+
+![Flashing and testing](docs/images/build-2-flash.jpg)
+
+1. Plug the board into a computer with a USB data cable.
+2. Open the [setup page](https://deathraymind.github.io/esphome-ac-remote) in
+   Chrome or Edge and click **Install firmware**.
+3. Enter your Wi-Fi details when asked.
+4. Add it to Home Assistant (next section), then press **IR LED test** on the
+   device page. Look at the LED through a phone camera: it should flicker for
+   about a second. Some cameras filter out infrared, so try the front one too.
+
+### 3. Close the case
+
+![Fitting the case](docs/images/build-3-case.jpg)
+
+<!-- TODO: how the board sits in the case and how the case closes. -->
+
+## Add it to Home Assistant
+
+1. In Home Assistant, open **Settings > Devices & services**.
+2. Add the discovered **AC Remote** within 30 minutes of plugging it in. If setup
+   has closed, unplug it and plug it back in.
+
+Home Assistant 2025.9 or later creates the encryption key for you.
+
+You don't need to install anything else to use the remote. To change its
+configuration, install ESPHome Device Builder:
+
+- [Install ESPHome in Home Assistant](https://esphome.io/install/)
+- [Getting started with ESPHome](https://esphome.io/guides/getting_started_hassio/)
+- [Home Assistant's ESPHome integration](https://www.home-assistant.io/integrations/esphome)
+
+## Troubleshooting
+
+- **The computer doesn't see the board:** try another cable. Many only charge.
+- **The LED never flickers:** check the LED and transistor directions.
+- **The LED flickers but the AC ignores it:** point it at the indoor unit and move
+  closer. Other AC models may use a different protocol.
+- **Start over:** plug and unplug it five times, leaving it on for a couple of
+  seconds each time. This erases its Wi-Fi details and encryption key.
+
+Publishing, encryption details, and adding boards or ACs are covered in
+[docs/firmware.md](docs/firmware.md).
 
 ## Credits
 

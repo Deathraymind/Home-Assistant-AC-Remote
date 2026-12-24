@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
-"""Compile every <ac>-<board>.yaml and build the web flasher into dist/.
+"""Compile every <ac>-<board>.yaml and write the web flasher's files to firmware/.
 
   tools/build.py                 all targets
-  tools/build.py eolia-c6        just one
+  tools/build.py eolia-c6        just one (the manifest then lists only that one)
   VERSION=1.0.0 tools/build.py   stamp a version
 """
 import hashlib, json, os, pathlib, shutil, subprocess, sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-DIST = ROOT / "dist"
+DIST = ROOT / "firmware"
 CHIPS = {"c3": "ESP32-C3", "c5": "ESP32-C5", "c6": "ESP32-C6", "s3": "ESP32-S3"}
 VERSION = os.environ.get("VERSION", "dev").removeprefix("v")
 
@@ -51,5 +51,4 @@ for ac, builds in manifests.items():
         "new_install_prompt_erase": True,
         "builds": builds,
     }, indent=2))
-shutil.copy(ROOT / "web/index.html", DIST / "index.html")
-print("Flasher ready in", DIST)
+print("Firmware ready in", DIST)
